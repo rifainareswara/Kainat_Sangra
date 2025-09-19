@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>I Love You ❤️</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --accent: #ff4d6d;
+            --text: #f8fafc;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 20% 20%, #112, #070814 40%);
+            color: var(--text);
+        }
+
+        .card {
+            text-align: center;
+            padding: 48px;
+            border-radius: 20px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+            background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .02));
+        }
+
+        .heart {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 18px;
+            position: relative;
+            animation: beat 1s infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 80px;
+            height: 120px;
+            background: var(--accent);
+            border-radius: 80px 80px 0 0;
+            transform-origin: 50% 100%;
+        }
+
+        .heart:before {
+            transform: translateX(-80px) rotate(-45deg);
+        }
+
+        .heart:after {
+            transform: translateX(0px) rotate(45deg);
+        }
+
+        @keyframes beat {
+            0% {
+                transform: scale(.95);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(.95);
+            }
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        p {
+            margin: 0 0 18px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 0;
+            background: linear-gradient(90deg, #ff6b88, #ff345e);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="heart"></div>
+        <h1 id="title">I love you, Kainat Sangra ❤️</h1>
+        <p id="line">You make my days brighter and my nights warmer.</p>
+        <button id="toggle">Send a virtual hug</button>
+    </div>
+
+    <script>
+        const title = document.getElementById('title');
+        const line = document.getElementById('line');
+        const btn = document.getElementById('toggle');
+        let sent = false;
+
+        btn.addEventListener('click', () => {
+            if (!sent) {
+                title.textContent = 'I love you, I miss you ❤️';
+                line.textContent = 'Shall we go for dinner tonight?';
+                btn.textContent = 'Sent!';
+                sent = true;
+            } else {
+                title.textContent = 'I love you, my darling ❤️';
+                line.textContent = 'You make my days brighter and my nights warmer.';
+                btn.textContent = 'Send a virtual hug';
+                sent = false;
+            }
+        });
+    </script>
+</body>
+
+</html>
